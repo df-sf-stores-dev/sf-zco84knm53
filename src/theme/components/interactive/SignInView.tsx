@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { cx } from '../cx'
-import { Checkbox, Form, Link, PhoneField, SubmitButton, TextField, useSignIn, useStorefront, type FieldProblem, type SignInChannel } from '@dripfunnel/storefront-core/theme'
+import { Checkbox, Form, Link, PhoneField, SubmitButton, TextField, useSignIn, useStorefront, type FieldProblem, type SignInChannel } from '@shopevy/storefront-core/theme'
 import shop from '../../styles/shop.module.css'
 import styles from '../../styles/account.module.css'
 
@@ -55,6 +55,15 @@ export const SignInView = ({ purpose }: { purpose: Purpose }) => {
     return (
       <section className={styles.auth} aria-busy="true">
         <h1 className={styles.title}>{title}</h1>
+        <div className={styles.form}>
+          {(purpose === 'register' ? [0, 1, 2] : purpose === 'signIn' ? [0, 1] : [0]).map((i) => (
+            <div key={i} className={styles.field}>
+              <span className={shop.skeletonShort} />
+              <span className={shop.skeletonButton} />
+            </div>
+          ))}
+          <span className={shop.skeletonButton} />
+        </div>
       </section>
     )
   }

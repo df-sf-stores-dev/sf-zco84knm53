@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ConsentBanner, ConsentSettingsButton, Link, navigate, PoweredBy, PreviewBanner, SearchField, StoreLogo, useCart, useCollections, useMenu, useStorefront, useWishlist } from '@dripfunnel/storefront-core/theme'
+import { ConsentBanner, ConsentSettingsButton, Link, navigate, MarketPicker, PoweredBy, PreviewBanner, SearchField, StoreLogo, useCart, useCollections, useMenu, useStorefront, useWishlist } from '@shopevy/storefront-core/theme'
 import { Menu } from './interactive/Menu'
 import { NavItem } from './interactive/NavItem'
 import styles from '../styles/layout.module.css'
@@ -26,6 +26,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </Link>
           <SearchField label={t('common.tools.search')} placeholder={t('common.tools.searchPrompt')} button={t('common.tools.search')} value="" onSearch={searchFor} suggest={4} className={styles.search} />
           <div className={styles.tools}>
+            <MarketPicker className={styles.market} />
             <Link href="/account/" className={styles.account}>
               <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <circle cx="12" cy="8.5" r="3.8" />
@@ -86,6 +87,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 {t('common.nav.contact')}
               </Link>
             </nav>
+            <MarketPicker className={styles.marketMenu} />
           </Menu>
           <ul className={styles.chips}>
             <li>

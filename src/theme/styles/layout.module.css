@@ -256,6 +256,92 @@
   box-shadow: none;
 }
 
+.market {
+  position: relative;
+  display: none;
+  font-size: 14px;
+}
+
+.marketMenu {
+  display: block;
+  font-size: 15px;
+}
+
+.market button,
+.marketMenu button {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.market ul {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  min-width: 180px;
+  max-width: 280px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  list-style: none;
+}
+
+.marketMenu ul {
+  margin: 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+
+.market a,
+.marketMenu a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.market a[aria-current],
+.marketMenu a[aria-current] {
+  font-weight: 700;
+}
+
+.market span,
+.market svg:last-child {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .market {
+    display: block;
+  }
+
+  .marketMenu {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .market span,
+  .market svg:last-child {
+    display: block;
+  }
+}
+
 .tools {
   display: flex;
   align-items: center;
